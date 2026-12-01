@@ -9,7 +9,7 @@ Drizzle ORM adapter for Deno's built-in `node:sqlite` module.
 {
   "imports": {
     "@hotsauce/drizzle-runtime-sqlite": "jsr:@hotsauce/drizzle-runtime-sqlite@^0.1.0",
-    "drizzle-orm": "npm:drizzle-orm@^0.45.0"
+    "drizzle-orm": "npm:drizzle-orm@^0.45.2"
   }
 }
 ```
@@ -68,6 +68,7 @@ const driver = await createDrizzleKitDriver({ url: "./database.db" });
 
 ## Requirements
 
+- drizzle-orm 0.45.2+ (0.45.x only). drizzle-orm 1.0 changes the `sqlite-proxy` API this package builds on and ships its own `drizzle-orm/node-sqlite` driver - use that instead.
 - Deno 2.6.0+ (first version with `stmt.columns()` support)
   - Deno 2.7.0+: Full functionality with `setReturnArrays`
 - Node.js 22.16+ or 24.0+ (for full functionality)
