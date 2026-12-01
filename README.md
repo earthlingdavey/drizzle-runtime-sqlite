@@ -71,8 +71,11 @@ const driver = await createDrizzleKitDriver({ url: "./database.db" });
 - drizzle-orm 0.45.2+ (0.45.x only). drizzle-orm 1.0 changes the `sqlite-proxy` API this package builds on and ships its own `drizzle-orm/node-sqlite` driver - use that instead.
 - Deno 2.6.0+ (first version with `stmt.columns()` support)
   - Deno 2.7.0+: Full functionality with `setReturnArrays`
+  - Deno 2.6.x is not tested in CI
 - Node.js 22.16+ or 24.0+ (for full functionality)
   - Node 22.5.0-22.15.x: Works, but join queries may return incorrect column ordering due to missing `setReturnArrays`
+
+CI tests Deno 2.7.2 and 2.9.8, and the latest Node.js 22 and 24.
 
 ## Limitations
 
@@ -93,7 +96,7 @@ const result = await db
 | Runtime | `stmt.columns()` | `setReturnArrays` | Status |
 |---------|------------------|-------------------|--------|
 | Deno < 2.6 | ❌ | ❌ | Not supported |
-| Deno 2.6.x | ✅ | ❌ | Works (join limitations) |
+| Deno 2.6.x | ✅ | ❌ | Works (join limitations, not tested in CI) |
 | Deno 2.7+ | ✅ | ✅ | Full support |
 | Node < 22.5 | ❌ | ❌ | Not supported |
 | Node 22.5-22.15 | ✅ | ❌ | Works (join limitations) |
@@ -192,7 +195,7 @@ make test-deno-2.9
 # Run Deno 2.7.2 tests
 make test-deno-2.7
 
-# Run Deno 2.6.0 tests (minimum supported)
+# Run Deno 2.6.0 tests (minimum supported, not run in CI)
 make test-deno-2.6
 
 # Run Node 22 tests
