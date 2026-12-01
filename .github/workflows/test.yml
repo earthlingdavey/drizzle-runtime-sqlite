@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        deno-version: ["2.6", "2.7.2", "2.x"]
+        deno-version: ["2.6", "2.7.2", "2.9.8"]
 
     steps:
       - name: Checkout
