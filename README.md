@@ -186,7 +186,10 @@ Tests run in Docker containers to ensure consistent environments.
 # Clone Drizzle's shared test suite (required)
 make clone-repo
 
-# Run Deno 2.7.2 tests (default)
+# Run Deno 2.9.8 tests (current)
+make test-deno-2.9
+
+# Run Deno 2.7.2 tests
 make test-deno-2.7
 
 # Run Deno 2.6.0 tests (minimum supported)

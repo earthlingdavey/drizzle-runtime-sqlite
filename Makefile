@@ -17,7 +17,7 @@ clean-repos:
 	rm -rf repos/
 
 # Run all tests in Docker
-test: test-node22 test-node24 test-deno-2.6 test-deno-2.7
+test: test-node22 test-node24 test-deno-2.6 test-deno-2.7 test-deno-2.9
 
 # Run Node + Vitest tests (Drizzle shared suite)
 test-node22:
@@ -32,6 +32,9 @@ test-deno-2.6:
 
 test-deno-2.7:
 	docker compose run --rm test-deno-2.7
+
+test-deno-2.9:
+	docker compose run --rm test-deno-2.9
 
 # Build Docker images
 build:
